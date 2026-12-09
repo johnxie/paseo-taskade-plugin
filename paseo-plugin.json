@@ -1,0 +1,9 @@
+{
+  "id": "taskade",
+  "name": "Taskade",
+  "description": "Browse your Taskade tasks in Paseo, attach them to agent prompts, and add or complete tasks.",
+  "icon": "assets/icon.png",
+  "requirements": {
+    "paseo": ">=0.20.0"
+  }
+}
