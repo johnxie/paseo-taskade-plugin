@@ -42,12 +42,12 @@ export async function updateSelection(patch: RpcInput<typeof saveSelectionRpc>) 
   return saveSelection(patch);
 }
 
-export async function listWorkspaces() {
-  return { items: await (await client()).listWorkspaces() };
+export async function listFolders() {
+  return { items: await (await client()).listFolders() };
 }
 
-export async function listProjects({ workspaceId }: RpcInput<typeof listProjectsRpc>) {
-  return { items: await (await client()).listProjects(workspaceId) };
+export async function listProjects({ folderId }: RpcInput<typeof listProjectsRpc>) {
+  return { items: await (await client()).listProjects(folderId) };
 }
 
 export async function listTasks({

@@ -76,10 +76,30 @@ export function createTaskadeClient({ token, baseUrl = TASKADE_API_URL, fetch: f
         .map((item) => ({ id: item.id, name: item.name || item.id }));
     },
 
-    async listProjects(workspaceId: string): Promise<NamedItem[]> {
+    /**
+     * Lists the folders of every workspace, as "Workspace / Folder". The folder list of a workspace
+     * includes its home folder, whose ID is the workspace ID.
+     */
+    async listFolders(): Promise<NamedItem[]> {
+      const folders: NamedItem[] = [];
+      for (const workspace of await this.listWorkspaces()) {
+        const data = await request<{ items?: Array<NamedItem | null> }>("GET", `/workspaces/${id(workspace.id)}/folders`);
+        const items = (data.items ?? []).filter((item): item is NamedItem => item != null && Boolean(item.id));
+        if (items.length === 0) {
+          folders.push(workspace);
+          continue;
+        }
+        for (const folder of items) {
+          folders.push({ id: folder.id, name: `${workspace.name} / ${folder.name || folder.id}` });
+        }
+      }
+      return folders;
+    },
+
+    async listProjects(folderId: string): Promise<NamedItem[]> {
       const data = await request<{ items?: Array<{ id: string; name?: string } | null> }>(
         "GET",
-        `/folders/${id(workspaceId)}/projects`,
+        `/folders/${id(folderId)}/projects`,
       );
       return (data.items ?? [])
         .filter((item): item is { id: string; name?: string } => item != null && Boolean(item.id))

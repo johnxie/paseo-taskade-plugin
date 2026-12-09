@@ -32,7 +32,27 @@ describe("createTaskadeClient", () => {
     expect((calls[0].init.headers as Record<string, string>).Authorization).toBe("Bearer fixture-token");
   });
 
-  it("lists the projects of a workspace and names untitled ones", async () => {
+  it("lists the folders of every workspace, home folder included", async () => {
+    const { fetch, calls } = fakeFetch(
+      jsonResponse(200, { ok: true, items: [{ id: "w1", name: "Team" }, { id: "w2", name: "Solo" }] }),
+      jsonResponse(200, { ok: true, items: [{ id: "w1", name: "Home" }, { id: "f1", name: "Marketing" }] }),
+      jsonResponse(200, { ok: true, items: [] }),
+    );
+    const client = createTaskadeClient({ token: "t", baseUrl, fetch });
+
+    await expect(client.listFolders()).resolves.toEqual([
+      { id: "w1", name: "Team / Home" },
+      { id: "f1", name: "Team / Marketing" },
+      { id: "w2", name: "Solo" },
+    ]);
+    expect(calls.map((call) => call.url)).toEqual([
+      "https://api.test/v1/workspaces",
+      "https://api.test/v1/workspaces/w1/folders",
+      "https://api.test/v1/workspaces/w2/folders",
+    ]);
+  });
+
+  it("lists the projects of a folder and names untitled ones", async () => {
     const { fetch, calls } = fakeFetch(jsonResponse(200, { ok: true, items: [{ id: "p1", name: "Roadmap" }, { id: "p2" }] }));
     const client = createTaskadeClient({ token: "t", baseUrl, fetch });
 

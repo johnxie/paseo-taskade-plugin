@@ -7,7 +7,7 @@ import {
   disconnect,
   listProjects,
   listTasks,
-  listWorkspaces,
+  listFolders,
   searchTasks,
   selection,
   updateSelection,
@@ -18,7 +18,7 @@ import {
   createTaskRpc,
   listProjectsRpc,
   listTasksRpc,
-  listWorkspacesRpc,
+  listFoldersRpc,
   searchTasksRpc,
 } from "./shared/taskade";
 
@@ -28,7 +28,7 @@ export default function contribute(server: PluginServerContext) {
   server.handle(disconnectRpc, disconnect);
   server.handle(getSelectionRpc, selection);
   server.handle(saveSelectionRpc, updateSelection);
-  server.handle(listWorkspacesRpc, listWorkspaces);
+  server.handle(listFoldersRpc, listFolders);
   server.handle(listProjectsRpc, listProjects);
   server.handle(listTasksRpc, listTasks);
   server.handle(createTaskRpc, createTask);

@@ -46,7 +46,7 @@ describe("token storage", () => {
 
   it("removes the token and keeps the selection", async () => {
     await saveToken("saved-token");
-    await saveSelection({ workspaceId: "w1", projectId: "p1", projectName: "Roadmap" });
+    await saveSelection({ folderId: "w1", projectId: "p1", projectName: "Roadmap" });
     await removeToken();
 
     await expect(getToken()).resolves.toEqual({ token: "", source: "none" });
@@ -58,15 +58,15 @@ describe("token storage", () => {
 describe("selection", () => {
   it("has defaults and merges saves that run at the same time", async () => {
     await expect(getSelection()).resolves.toEqual({
-      workspaceId: null,
+      folderId: null,
       projectId: null,
       projectName: null,
       showCompleted: false,
     });
 
-    await Promise.all([saveSelection({ workspaceId: "w1" }), saveSelection({ showCompleted: true })]);
+    await Promise.all([saveSelection({ folderId: "w1" }), saveSelection({ showCompleted: true })]);
     await expect(getSelection()).resolves.toEqual({
-      workspaceId: "w1",
+      folderId: "w1",
       projectId: null,
       projectName: null,
       showCompleted: true,

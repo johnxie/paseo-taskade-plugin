@@ -2,7 +2,7 @@ Taskade brings the tasks of a Taskade project into Paseo. You can read the open 
 
 ## What it adds
 
-- **Taskade screen.** A sidebar item and a Command Center item open a screen where you pick a workspace and a project. The screen lists the open tasks of that project in project order, with subtasks indented. Turn on **Show completed tasks** to see completed tasks too. Mark a task complete with its checkbox, add a task at the end of the project, or open the project in Taskade.
+- **Taskade screen.** A sidebar item and a Command Center item open a screen where you pick a folder and a project. Folders show as "Workspace / Folder", and each workspace has a Home folder. The screen lists the open tasks of that project in project order, with subtasks indented. Turn on **Show completed tasks** to see completed tasks too. Mark a task complete with its checkbox, add a task at the end of the project, or open the project in Taskade.
 - **Attach Taskade tasks.** From the composer, search the open tasks of the project you picked on the Taskade screen and attach one to a prompt. The attachment gives the agent the task text, the project name, the status, the parent task and a link to the project.
 - **Settings.** The plugin settings show whether Taskade is connected and let you disconnect a saved token.
 
@@ -14,8 +14,8 @@ Personal access tokens and the REST API work on every Taskade plan, Free include
 
 ## Data access
 
-- The daemon sends your token to `https://www.taskade.com/api/v1` to list your workspaces and projects, read the tasks of the selected project, add a task and complete a task. It makes no other network requests.
-- A token entered in the app is saved, with the selected workspace and project, in `plugin-data/taskade/settings.json` under the Paseo home directory. The file is created readable only by your user. A token from `TASKADE_API_KEY` is never written to disk.
+- The daemon sends your token to `https://www.taskade.com/api/v1` to list your workspaces, folders and projects, read the tasks of the selected project, add a task and complete a task. It makes no other network requests.
+- A token entered in the app is saved, with the selected folder and project, in `plugin-data/taskade/settings.json` under the Paseo home directory. The file is created readable only by your user. A token from `TASKADE_API_KEY` is never written to disk.
 - When you attach a task, its text, project name, status, parent task and project link go to the agent provider you choose.
 
 ## Limits

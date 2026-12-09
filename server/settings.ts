@@ -60,7 +60,7 @@ export async function getToken(): Promise<{ token: string; source: "saved" | "en
 export async function getSelection(): Promise<Selection> {
   const stored = await readSettings();
   return {
-    workspaceId: stored.workspaceId ?? null,
+    folderId: stored.folderId ?? null,
     projectId: stored.projectId ?? null,
     projectName: stored.projectName ?? null,
     showCompleted: stored.showCompleted ?? false,

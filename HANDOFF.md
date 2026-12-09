@@ -9,7 +9,7 @@ and a person must file the submission form. Do the steps below in order.
 - `npm run typecheck` and `npm test` pass (see the commit message of the head commit for counts).
 - The server code ran against the live Taskade API with a test account and a scratch project,
   which was archived after: connect, list projects, add 2 tasks, list, complete 1, list open
-  tasks, search for the attachment. All calls returned 200.
+  tasks, search for the attachment, list folders. All calls returned 200.
 - Not done: a run inside the Paseo app. The `paseo` CLI and app were not available on the build
   machine, so there is no screenshot yet.
 
@@ -20,7 +20,7 @@ and a person must file the submission form. Do the steps below in order.
 3. Run `paseo plugin install /absolute/path/to/paseo-taskade-plugin`, then `paseo plugin ls`.
    The row for `taskade` must show `running`.
 4. Open **Taskade** in the sidebar. Paste a personal access token of a test account, pick a
-   workspace and a scratch project, add a task, and complete it.
+   folder and a scratch project, add a task, and complete it.
 5. In an agent composer, open the attachment picker, choose **Taskade task**, and attach a task.
 6. If something fails, read the plugin log from the three-dot menu on the plugin row.
 

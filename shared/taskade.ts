@@ -11,15 +11,16 @@ export const TaskRowSchema = z.object({
   depth: z.number(),
 });
 
-export const listWorkspacesRpc = defineRpc({
-  name: "taskade.workspaces",
+/** The folders of every workspace, home folders included, named "Workspace / Folder". */
+export const listFoldersRpc = defineRpc({
+  name: "taskade.folders",
   input: z.object({}),
   output: z.object({ items: z.array(NamedItemSchema) }),
 });
 
 export const listProjectsRpc = defineRpc({
   name: "taskade.projects",
-  input: z.object({ workspaceId: z.string().min(1) }),
+  input: z.object({ folderId: z.string().min(1) }),
   output: z.object({ items: z.array(NamedItemSchema) }),
 });
 

@@ -6,7 +6,7 @@ import { TokenForm } from "./TokenForm";
 const STEPS = [
   "In Taskade, open Settings, then API, and create a personal access token.",
   "Paste it below, or set TASKADE_API_KEY in the environment of the Paseo daemon.",
-  "Pick a workspace and a project. The plugin shows the open tasks of that project.",
+  "Pick a folder and a project. The plugin shows the open tasks of that project.",
 ];
 
 interface ConnectCardProps {

@@ -21,7 +21,7 @@ export const disconnectRpc = defineRpc({
 });
 
 export const SelectionSchema = z.object({
-  workspaceId: z.string().nullable(),
+  folderId: z.string().nullable(),
   projectId: z.string().nullable(),
   projectName: z.string().nullable(),
   showCompleted: z.boolean(),

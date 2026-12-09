@@ -17,7 +17,7 @@ import {
   SettingsSwitch,
 } from "@getpaseo/plugin/client/ui";
 import { connectionRpc, getSelectionRpc, saveSelectionRpc, type Selection } from "../shared/settings";
-import { completeTaskRpc, createTaskRpc, listProjectsRpc, listTasksRpc, listWorkspacesRpc } from "../shared/taskade";
+import { completeTaskRpc, createTaskRpc, listFoldersRpc, listProjectsRpc, listTasksRpc } from "../shared/taskade";
 import type { TaskRow } from "../shared/format";
 import { ConnectCard } from "./ConnectCard";
 
@@ -49,22 +49,22 @@ function TaskBrowser({ theme }: { theme: PluginTheme }) {
   const queryClient = useQueryClient();
   const getSelection = useRpc(getSelectionRpc);
   const saveSelection = useRpc(saveSelectionRpc);
-  const listWorkspaces = useRpc(listWorkspacesRpc);
+  const listFolders = useRpc(listFoldersRpc);
   const listProjects = useRpc(listProjectsRpc);
   const listTasks = useRpc(listTasksRpc);
   const createTask = useRpc(createTaskRpc);
   const completeTask = useRpc(completeTaskRpc);
 
   const selection = useQuery({ queryKey: [KEY, "selection"], queryFn: () => getSelection({}) });
-  const workspaceId = selection.data?.workspaceId ?? null;
+  const folderId = selection.data?.folderId ?? null;
   const projectId = selection.data?.projectId ?? null;
   const showCompleted = selection.data?.showCompleted ?? false;
 
-  const workspaces = useQuery({ queryKey: [KEY, "workspaces"], queryFn: () => listWorkspaces({}) });
+  const folders = useQuery({ queryKey: [KEY, "folders"], queryFn: () => listFolders({}) });
   const projects = useQuery({
-    queryKey: [KEY, "projects", workspaceId],
-    queryFn: () => listProjects({ workspaceId: workspaceId as string }),
-    enabled: workspaceId != null,
+    queryKey: [KEY, "projects", folderId],
+    queryFn: () => listProjects({ folderId: folderId as string }),
+    enabled: folderId != null,
   });
   const tasks = useQuery({
     queryKey: [KEY, "tasks", projectId, showCompleted],
@@ -98,12 +98,12 @@ function TaskBrowser({ theme }: { theme: PluginTheme }) {
     },
   });
 
-  const workspaceOptions = useMemo(
+  const folderOptions = useMemo(
     () => [
-      { label: "Choose a workspace", value: "" },
-      ...(workspaces.data?.items ?? []).map((item) => ({ label: item.name, value: item.id })),
+      { label: "Choose a folder", value: "" },
+      ...(folders.data?.items ?? []).map((item) => ({ label: item.name, value: item.id })),
     ],
-    [workspaces.data],
+    [folders.data],
   );
   const projectOptions = useMemo(
     () => [
@@ -122,13 +122,14 @@ function TaskBrowser({ theme }: { theme: PluginTheme }) {
     <ScrollView contentContainerStyle={{ padding: 24, gap: 16, maxWidth: 720, width: "100%", alignSelf: "center" }}>
       <SettingsSection title="Project">
         <SettingsSelect
-          label="Workspace"
-          value={workspaceId ?? ""}
-          options={workspaceOptions}
-          error={workspaces.error ? errorText(workspaces.error) : null}
-          disabled={workspaces.isLoading}
+          label="Folder"
+          hint="Each workspace folder, named Workspace / Folder."
+          value={folderId ?? ""}
+          options={folderOptions}
+          error={folders.error ? errorText(folders.error) : null}
+          disabled={folders.isLoading}
           onValueChange={(value) =>
-            updateSelection.mutate({ workspaceId: value || null, projectId: null, projectName: null })
+            updateSelection.mutate({ folderId: value || null, projectId: null, projectName: null })
           }
         />
         <SettingsSelect
@@ -136,7 +137,7 @@ function TaskBrowser({ theme }: { theme: PluginTheme }) {
           value={projectId ?? ""}
           options={projectOptions}
           error={projects.error ? errorText(projects.error) : null}
-          disabled={workspaceId == null || projects.isLoading}
+          disabled={folderId == null || projects.isLoading}
           onValueChange={(value) => {
             const project = projects.data?.items.find((item) => item.id === value);
             updateSelection.mutate({ projectId: value || null, projectName: project?.name ?? null });
